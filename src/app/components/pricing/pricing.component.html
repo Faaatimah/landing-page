@@ -1,0 +1,83 @@
+<section id="pricing" class="pricing section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="pricing__header">
+      <span class="pricing__label">Pricing</span>
+      <h2 class="pricing__title">
+        Simple, transparent
+        <span class="gradient-text">pricing</span>
+      </h2>
+      <p class="pricing__subtitle">
+        Choose the plan that works for you. All plans include a 7-day free trial.
+      </p>
+
+      <!-- Billing Toggle -->
+      <div class="pricing__toggle">
+        <span [class.active]="!isYearly()">Monthly</span>
+        <button 
+          class="toggle-switch" 
+          [class.active]="isYearly()"
+          (click)="toggleBilling()"
+          aria-label="Toggle billing period">
+          <span class="toggle-switch__slider"></span>
+        </button>
+        <span [class.active]="isYearly()">
+          Yearly
+          <span class="pricing__discount">Save 20%</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="pricing__grid">
+      @for (plan of plans; track plan.name) {
+        <div 
+          class="pricing-card glass-card" 
+          [class.pricing-card--highlighted]="plan.highlighted">
+          
+          @if (plan.highlighted) {
+            <div class="pricing-card__badge">Most Popular</div>
+          }
+
+          <div class="pricing-card__header">
+            <h3 class="pricing-card__name">{{ plan.name }}</h3>
+            <p class="pricing-card__description">{{ plan.description }}</p>
+          </div>
+
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">$</span>
+            <span class="pricing-card__amount">{{ getPrice(plan.price) }}</span>
+            <span class="pricing-card__period">/{{ getPeriod() }}</span>
+          </div>
+
+          <ul class="pricing-card__features">
+            @for (feature of plan.features; track feature) {
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20,6 9,17 4,12"/>
+                </svg>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+
+          <button 
+            class="btn btn--large" 
+            [class.btn--primary]="plan.highlighted"
+            [class.btn--secondary]="!plan.highlighted">
+            {{ plan.cta }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Money Back Guarantee -->
+    <div class="pricing__guarantee">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9,12 11,14 15,10"/>
+      </svg>
+      <span>30-day money-back guarantee. No questions asked.</span>
+    </div>
+  </div>
+</section>

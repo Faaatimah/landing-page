@@ -1,0 +1,99 @@
+<section #heroSection class="hero">
+  <!-- Particle Background -->
+  <canvas #particleCanvas class="hero__particles"></canvas>
+  
+  <!-- Gradient Orbs -->
+  <div class="hero__orb hero__orb--1"></div>
+  <div class="hero__orb hero__orb--2"></div>
+  <div class="hero__orb hero__orb--3"></div>
+
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__text">
+        <!-- Badge -->
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          <span>Now with AI-powered recommendations</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="hero__title">
+          Stream Your Way with
+          <span class="gradient-text">Media Alacarte</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero__subtitle">
+          Pick and choose exactly what you want to watch. No bundles, no compromises. 
+          Customize your entertainment experience with our revolutionary à la carte streaming platform.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--large">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            Start Free Trial
+          </button>
+          <button class="btn btn--secondary btn--large">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10,8 16,12 10,16" fill="currentColor"/>
+            </svg>
+            Watch Demo
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero__stats">
+          @for (stat of stats; track stat.label) {
+            <div class="hero__stat">
+              <span class="hero__stat-value">{{ stat.value }}</span>
+              <span class="hero__stat-label">{{ stat.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Visual/Mockup -->
+      <div class="hero__visual">
+        <div class="hero__device">
+          <div class="hero__screen">
+            <div class="hero__player">
+              <div class="hero__player-overlay">
+                <div class="hero__play-btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="hero__player-info">
+                <span class="hero__player-title">The Great Adventure</span>
+                <span class="hero__player-meta">2024 • 4K Ultra HD • Dolby Atmos</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero__device-frame"></div>
+        </div>
+        
+        <!-- Floating Cards -->
+        <div class="hero__float-card hero__float-card--1">
+          <div class="hero__float-icon">🎬</div>
+          <div class="hero__float-text">
+            <span class="hero__float-title">New Release</span>
+            <span class="hero__float-subtitle">Added today</span>
+          </div>
+        </div>
+        
+        <div class="hero__float-card hero__float-card--2">
+          <div class="hero__float-icon">⭐</div>
+          <div class="hero__float-text">
+            <span class="hero__float-title">Top Rated</span>
+            <span class="hero__float-subtitle">9.2 rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

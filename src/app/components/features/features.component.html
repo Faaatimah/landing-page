@@ -1,0 +1,36 @@
+<section id="features" class="features section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="features__header">
+      <span class="features__label">Features</span>
+      <h2 class="features__title">
+        Everything you need for the
+        <span class="gradient-text">perfect streaming experience</span>
+      </h2>
+      <p class="features__subtitle">
+        Built with cutting-edge technology to deliver seamless entertainment on your terms.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features__grid">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div #featureCard class="feature-card glass-card">
+          <div 
+            class="feature-card__icon" 
+            [style.background]="'linear-gradient(135deg, ' + feature.color + '20, ' + feature.color + '05)'">
+            <span>{{ feature.icon }}</span>
+          </div>
+          <h3 class="feature-card__title">{{ feature.title }}</h3>
+          <p class="feature-card__description">{{ feature.description }}</p>
+          <a href="#" class="feature-card__link">
+            Learn more
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

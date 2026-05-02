@@ -1,0 +1,82 @@
+<section id="testimonials" class="testimonials section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="testimonials__header">
+      <span class="testimonials__label">Testimonials</span>
+      <h2 class="testimonials__title">
+        Loved by viewers
+        <span class="gradient-text">worldwide</span>
+      </h2>
+      <p class="testimonials__subtitle">
+        See what our community has to say about their streaming experience.
+      </p>
+    </div>
+
+    <!-- Testimonial Carousel -->
+    <div class="testimonials__carousel">
+      <div 
+        class="testimonials__track" 
+        [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'">
+        @for (testimonial of testimonials; track testimonial.id) {
+          <div class="testimonial-card glass-card">
+            <!-- Rating Stars -->
+            <div class="testimonial-card__rating">
+              @for (star of getStars(testimonial.rating); track $index) {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fbbf24">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                </svg>
+              }
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="testimonial-card__content">
+              "{{ testimonial.content }}"
+            </blockquote>
+
+            <!-- Author -->
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">
+                {{ testimonial.avatar }}
+              </div>
+              <div class="testimonial-card__info">
+                <span class="testimonial-card__name">{{ testimonial.name }}</span>
+                <span class="testimonial-card__role">{{ testimonial.role }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button 
+        class="testimonials__nav testimonials__nav--prev" 
+        (click)="prev()"
+        aria-label="Previous testimonial">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15,18 9,12 15,6"/>
+        </svg>
+      </button>
+      
+      <button 
+        class="testimonials__nav testimonials__nav--next" 
+        (click)="next()"
+        aria-label="Next testimonial">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9,18 15,12 9,6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dots Navigation -->
+    <div class="testimonials__dots">
+      @for (testimonial of testimonials; track testimonial.id; let i = $index) {
+        <button 
+          class="testimonials__dot"
+          [class.testimonials__dot--active]="currentIndex() === i"
+          (click)="goTo(i)"
+          [attr.aria-label]="'Go to testimonial ' + (i + 1)">
+        </button>
+      }
+    </div>
+  </div>
+</section>

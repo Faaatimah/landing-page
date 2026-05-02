@@ -1,0 +1,65 @@
+<header class="header" [class.header--scrolled]="isScrolled()">
+  <div class="container">
+    <nav class="nav">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <span class="logo__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="[w3.org](http://www.w3.org/2000/svg)">
+            <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"/>
+            <path d="M10 11L22 16L10 21V11Z" fill="white"/>
+            <defs>
+              <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo__text">Media<span class="gradient-text">Alacarte</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="nav__links">
+        @for (link of navLinks; track link.label) {
+          <li>
+            <a [href]="link.href" class="nav__link">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+
+      <!-- CTA Buttons -->
+      <div class="nav__actions">
+        <button class="btn btn--secondary">Sign In</button>
+        <button class="btn btn--primary">Get Started</button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button 
+        class="nav__toggle" 
+        [class.nav__toggle--active]="isMobileMenuOpen()"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.mobile-menu--open]="isMobileMenuOpen()">
+    <ul class="mobile-menu__links">
+      @for (link of navLinks; track link.label) {
+        <li>
+          <a [href]="link.href" class="mobile-menu__link" (click)="closeMobileMenu()">
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="mobile-menu__actions">
+      <button class="btn btn--secondary btn--large">Sign In</button>
+      <button class="btn btn--primary btn--large">Get Started</button>
+    </div>
+  </div>
+</header>

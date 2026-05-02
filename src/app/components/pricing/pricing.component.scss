@@ -1,0 +1,231 @@
+.pricing {
+  position: relative;
+  background: linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg-card) 100%);
+}
+
+.pricing__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto var(--spacing-3xl);
+}
+
+.pricing__label {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-md);
+}
+
+.pricing__title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: var(--spacing-md);
+}
+
+.pricing__subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+.pricing__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 0.9375rem;
+  font-weight: 500;
+
+  span {
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+
+    &.active {
+      color: var(--color-text-primary);
+    }
+  }
+}
+
+.pricing__discount {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: rgba(20, 184, 166, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-left: var(--spacing-xs);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  background: var(--color-bg-elevated);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+
+  &.active {
+    background: var(--color-primary);
+  }
+
+  &__slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    transition: transform var(--transition-fast);
+  }
+
+  &.active &__slider {
+    transform: translateX(24px);
+  }
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.pricing-card {
+  position: relative;
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all var(--transition-base);
+
+  &:hover {
+    transform: translateY(-8px);
+  }
+
+  &--highlighted {
+    background: linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.1) 0%,
+      rgba(236, 72, 153, 0.1) 100%
+    );
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: scale(1.05);
+
+    @media (max-width: 1024px) {
+      transform: none;
+      order: -1;
+    }
+
+    &:hover {
+      transform: scale(1.05) translateY(-8px);
+
+      @media (max-width: 1024px) {
+        transform: translateY(-8px);
+      }
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  &__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__description {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  &__currency {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  &__amount {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__period {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+
+  &__features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: var(--spacing-xl);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) 0;
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+
+      svg {
+        flex-shrink: 0;
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+.pricing__guarantee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-2xl);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+
+  svg {
+    color: var(--color-accent);
+  }
+}
